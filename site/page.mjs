@@ -187,6 +187,15 @@ const TEXT = {
   },
 };
 
+// Opens the visitor's language, unless they came here from the language links.
+const LANGUAGE_REDIRECT = `
+<script>
+if (!document.referrer.startsWith(location.origin + location.pathname)) {
+  const language = navigator.language.slice(0, 2);
+  if (language === 'zh' || language === 'ko') location.replace(language + '/');
+}
+</script>`;
+
 export function page(lang) {
   const t = TEXT[lang];
   const base = lang === 'en' ? '' : '../';
@@ -206,7 +215,7 @@ export function page(lang) {
 <meta property="og:image" content="${SITE}media/social.png">
 <meta name="twitter:card" content="summary_large_image">
 ${LANGS.map((code) => `<link rel="alternate" hreflang="${TAGS[code]}" href="${SITE}${code === 'en' ? '' : `${code}/`}">`).join('\n')}
-<link rel="icon" href="${base}icon.svg">
+<link rel="icon" href="${base}icon.svg">${lang === 'en' ? LANGUAGE_REDIRECT : ''}
 <link rel="preload" href="${base}fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}site.css">
 </head>

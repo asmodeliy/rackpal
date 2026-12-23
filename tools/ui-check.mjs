@@ -1,4 +1,5 @@
-// Opens every screen in 8 languages, lb/kg and two widths, looks for overflow, clipping, missing strings and errors,
+// Opens every screen in 8 languages, lb/kg and two widths, looks for overflow, clipping, missing strings, low contrast,
+// small touch targets and errors,
 // then clicks through the main flows. Screenshots go to build/shots.
 import http from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -7,6 +8,7 @@ import puppeteer from 'puppeteer-core';
 import { LANGS } from '../src/i18n/index.js';
 import { emptyDb } from '../src/core/store.js';
 import { seed, liveDraft, SNAP, SCREENS, inspect } from './ui-cases.mjs';
+import { a11y } from './a11y.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const WWW = path.join(ROOT, 'www');
@@ -83,6 +85,11 @@ for (const lang of LANGS.filter((l) => !only || only.includes(l)))
         if (act) await page.evaluate(act, SNAP);
         await new Promise((r) => setTimeout(r, 120));
         for (const b of await page.evaluate(inspect)) note(b, `${name} ${lang} ${unit} ${width}`);
+        // Colours and sizes do not depend on the language, so one is enough.
+        // Seven 44 px calendar days do not fit across 320 px.
+        const small = (b) => width === 320 && /^target \d+x44: a\.trained/.test(b);
+        if (lang === 'en')
+          for (const b of await page.evaluate(a11y)) if (!small(b)) note(b, `${name} ${unit} ${width}`);
         checked++;
         if (
           width === 320 &&

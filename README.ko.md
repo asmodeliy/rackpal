@@ -1,36 +1,72 @@
-# Rackpal
+<h1 align="center"><img src="site/icon.svg" width="56" height="56" alt="" valign="middle">&nbsp; Rackpal</h1>
 
-[English](README.md) | [简体中文](README.zh-CN.md) | 한국어
+<p align="center">
+  <a href="https://github.com/asmodeliy/rackpal/actions/workflows/ci.yml"><img src="https://github.com/asmodeliy/rackpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-3ddc84?logo=android&logoColor=white" alt="Android 8+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
+</p>
 
-안드로이드용 운동 기록 앱입니다. 지난번에 든 무게를 보여주고, 올릴 때가 되면 알려주고, 휴식 시간을 재줍니다. 기록은 모두 폰에만 저장됩니다. 계정도 서버도 없습니다.
+<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · 한국어</p>
 
-기본은 혼자 쓰는 앱입니다. 같이 운동하는 사람이 있으면 두 폰을 블루투스로 연결할 수도 있습니다.
+<h2 align="center">지난번에 몇 kg 들었는지 바로 보입니다.</h2>
 
-[![Rackpal 데모](docs/demo.webp)](docs/demo.mp4)
+<p align="center">안드로이드 운동 기록 앱. 계정도 서버도 없고, 신호가 없어도 됩니다.</p>
 
-미리보기를 누르면 전체 영상(31초, 무음)이 열립니다. `npm run demo` 화면을 녹화했고, 운동 기록은 지어낸 예시입니다.
+<h3 align="center"><a href="https://asmodeliy.github.io/rackpal/ko/">브라우저에서 써 보기</a> · <a href="https://github.com/asmodeliy/rackpal/releases/latest">APK 내려받기</a> · <a href="docs/demo.mp4">영상 보기 (31초)</a></h3>
 
-| 세트 진행 중 | 기록과 주간 볼륨 | 주간 루틴 |
-| --- | --- | --- |
-| ![벤치프레스 4세트 중 2세트, 230 lb 5회, 휴식 2:57](docs/live.webp) | ![달력과 부위별 주간 세트 수](docs/history.webp) | ![월요일부터 일요일까지의 루틴](docs/routine.webp) |
+<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" width="880" alt="Rackpal 데모: 세트 기록, 주간 운동량, 나란히 놓인 두 폰"></a></p>
 
 ## 기능
 
-- 지난 세션의 세트, 오늘 목표, 바 한쪽에 끼울 원판을 보여줍니다.
-- 최고 중량으로 두 세트 이상 하고, 그 세트 모두 목표 횟수를 채우면서 1회 이상 여유가 남았을 때만 다음 무게를 권합니다.
-- 세트를 끝내면 휴식 타이머가 시작되고, 끝나면 알림이 옵니다.
-- 부위별 주간 세트 수를 한 것과 예정된 것으로 나눠 목표 범위와 비교합니다.
-- 목표, 주당 일수, 가진 기구에 맞춰 일주일 루틴 초안을 짭니다. AI가 아니라 정해진 규칙으로 만듭니다.
-- 앱에 들어 있는 USDA 식품 목록으로 식사를 기록하고, 체중과 변화 사진도 남깁니다.
-- 8개 언어, lb와 kg를 지원합니다.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-원하면 AI 코치도 쓸 수 있습니다. Gemini, OpenAI, Anthropic 또는 호환 서비스의 본인 API 키가 필요합니다. 키는 폰의 보안 저장소에 두고, 질문하기 전에는 아무것도 보내지 않습니다.
+### 지난번, 오늘, 다음
 
-## 파트너와 운동하기
+운동마다 지난번 세트, 오늘 목표, 봉 한쪽에 끼울 원판이 먼저 나옵니다. 최고 무게로 두 세트 이상, 모두 목표 횟수를 채우고 한 번 이상 더 할 수 있었을 때만 다음 무게를 권합니다. 세트를 끝내면 쉬는 시간을 잽니다.
 
-한 폰에 뜬 네 자리 코드를 다른 폰에 입력하면 연결됩니다. 서로의 종목, 무게, 남은 휴식 시간이 보이고 보조를 요청할 수 있습니다.
+</td>
+<td width="50%"><img src="docs/set.webp" width="100%" alt="벤치프레스 225 lb를 230 lb로 올리고 세트를 끝내자 쉬는 시간이 시작되는 화면"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-![한 폰에는 Sam의 보조 요청, 다른 폰에는 Alex의 세트와 휴식 시간](docs/partner.webp)
+### 근육별 주간 세트 수
+
+이번 주에 한 세트와 계획한 세트를 목표 범위와 비교합니다. 모자란 근육은 몸 그림에 표시됩니다.
+
+</td>
+<td width="50%"><img src="docs/muscles.webp" width="100%" alt="앞뒤 몸 그림과 근육별 주간 세트 수"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 답한 대로 짜 주는 루틴
+
+목표, 주당 일수, 장비를 고르면 일주일 루틴을 짭니다. AI가 아니라 정해진 규칙이고, 전부 고칠 수 있습니다.
+
+</td>
+<td width="50%"><img src="docs/routine.webp" width="100%" alt="월요일부터 일요일까지의 루틴"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 파트너가 있으면 폰 두 대로
+
+혼자 쓰는 앱입니다. 같이 운동하는 사람이 있으면 블루투스로 연결할 수 있습니다. 한쪽에 뜬 네 자리 코드를 다른 쪽에 넣으면 서로의 운동, 무게, 쉬는 시간이 보이고 보조를 부를 수 있습니다. 코드는 [`src/partner/`](src/partner/)에 있습니다.
+
+</td>
+<td width="50%"><img src="docs/partner.webp" width="100%" alt="두 폰을 연결한 뒤 한쪽에 Sam이 보조를 기다린다고 뜨는 화면"></td>
+</tr>
+</table>
+
+## 그 밖의 기능
+
+- 앱에 들어 있는 USDA 음식 목록으로 식사를 기록하고, 체중과 사진도 남깁니다.
+- 한국어, 영어, 중국어, 일본어, 스페인어, 프랑스어, 독일어, 포르투갈어를 지원하고 kg과 lb를 씁니다.
+- 전체 기록을 파일 하나로 내보내고 다시 가져올 수 있습니다.
+- AI 코치는 선택 기능입니다. Gemini, OpenAI, Anthropic 또는 호환 서비스의 본인 API 키를 씁니다. 키는 폰의 보안 저장소에 두고, 질문할 때만 데이터를 보냅니다.
 
 ## 어려웠던 부분
 
@@ -54,7 +90,7 @@ npm ci
 npm run demo
 ```
 
-http://127.0.0.1:8056 에 폰 두 대가 나란히 열립니다. 파트너 코드는 실제 그대로이고, 블루투스 자리만 브라우저 채널로 바꿨습니다.
+http://127.0.0.1:8056 에서 소개 페이지와 브라우저 데모가 열립니다. 두 폰 데모의 파트너 코드는 실제 그대로이고, 블루투스 자리만 브라우저 채널로 바꿨습니다.
 
 안드로이드 앱을 빌드하려면 JDK 21과 Android SDK도 필요합니다. APK는 `android/app/build/outputs/apk/debug/`에 생깁니다.
 
@@ -66,7 +102,7 @@ npm run apk
 
 `npm test`는 계산, 번역, 파트너 연결을 확인합니다. 연결이 끊기는 경우와 잘못된 입력도 포함합니다.
 
-`npm run ui-check`는 헤드리스 크롬으로 모든 화면을 8개 언어, 두 단위, 두 너비로 엽니다. 넘침, 잘린 글자, 빠진 번역, 페이지 오류가 있으면 실패합니다.
+`npm run ui-check`는 헤드리스 크롬으로 모든 화면을 8개 언어, 두 단위, 두 너비로 엽니다. 넘침, 잘린 글자, 빠진 번역, 낮은 대비, 작은 터치 영역, 페이지 오류가 있으면 실패합니다.
 
 ## 구조
 
@@ -77,6 +113,7 @@ src/services/  파일, 알림, 식품 검색, AI 서비스
 src/ui/        화면
 src/i18n/      8개 언어 문구
 www/           페이지, 스타일, 그림, 식품 데이터
+site/          세 언어로 된 소개 페이지
 tools/         데모, 화면 검사, 데이터 생성
 ```
 

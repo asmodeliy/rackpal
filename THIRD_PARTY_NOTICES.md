@@ -8,11 +8,18 @@ SVG path data copied from [GymMane](https://github.com/InlitX/GymMane) (`assets/
 
 The shapes are unchanged. If you change a drawing and share it, it has to stay under CC BY-SA 4.0. No GymMane code (GPL-3.0) is used here.
 
-The screenshots and video in `docs/` show these drawings.
+The pictures and video in `docs/` and `site/media/` show these drawings.
 
 ## Food data (`www/food.json`), public domain
 
 Taken from [USDA FoodData Central](https://fdc.nal.usda.gov/), published under CC0 1.0. `tools/build_food.py` produces the file.
+
+## Fonts on the project page (`site/fonts/`), SIL Open Font License 1.1
+
+- Barlow. Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+- League Gothic. Copyright 2010 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
+
+License text: `LICENSES/OFL-1.1.txt`. The app itself uses the phone's own fonts.
 
 ## npm packages
 

@@ -1,6 +1,6 @@
 export default [
   {
-    files: ['src/**/*.js', 'tools/**/*.{js,mjs}', 'test/**/*.js'],
+    files: ['src/**/*.js', '{tools,site}/**/*.{js,mjs}', 'test/**/*.js'],
     rules: {
       'no-unused-vars': ['error', { args: 'none' }],
       'one-var': ['error', 'never'],

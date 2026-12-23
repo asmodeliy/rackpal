@@ -1,36 +1,72 @@
-# Rackpal
+<h1 align="center"><img src="site/icon.svg" width="56" height="56" alt="" valign="middle">&nbsp; Rackpal</h1>
 
-English | [简体中文](README.zh-CN.md) | [한국어](README.ko.md)
+<p align="center">
+  <a href="https://github.com/asmodeliy/rackpal/actions/workflows/ci.yml"><img src="https://github.com/asmodeliy/rackpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-3ddc84?logo=android&logoColor=white" alt="Android 8+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
+</p>
 
-A gym log for Android. It shows what you lifted last time, tells you when to go up, and runs the rest timer. Everything stays on the phone: no account, no server.
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a></p>
 
-You use it on your own. If someone trains with you, the two phones can also pair over Bluetooth.
+<h2 align="center">Know what you lifted last time.</h2>
 
-[![Rackpal demo](docs/demo.webp)](docs/demo.mp4)
+<p align="center">A gym log for Android. No account, no server, no signal needed.</p>
 
-Click the preview for the full video (31 s, no sound). It was recorded from `npm run demo` with made-up training data.
+<h3 align="center"><a href="https://asmodeliy.github.io/rackpal/">Try it in the browser</a> · <a href="https://github.com/asmodeliy/rackpal/releases/latest">Download the APK</a> · <a href="docs/demo.mp4">Watch the video (31 s)</a></h3>
 
-| During a set | History and weekly volume | Weekly routine |
-| --- | --- | --- |
-| ![Bench press, set 2 of 4, 230 lb for 5, resting 2:57](docs/live.webp) | ![Calendar and a body map of weekly sets](docs/history.webp) | ![Routine from Monday to Sunday](docs/routine.webp) |
+<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" width="880" alt="Rackpal demo: logging a set, weekly volume, and two phones side by side"></a></p>
 
-## What it does
+## Features
 
-- Shows last session's sets, today's target and the plates for each side of the bar.
-- Offers the next weight only after at least two sets at your top weight, all hitting their reps with one or more in reserve.
-- Starts the rest timer when you finish a set, and notifies you when it ends.
-- Counts weekly sets per muscle, done and planned, against a target range.
-- Drafts a training week from your goal, days per week and equipment. This is a set of rules, not an AI.
-- Logs meals from a USDA food list stored in the app, body weight and progress photos.
-- Runs in 8 languages, in lb or kg.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-There is also an optional AI coach. It needs your own API key for Gemini, OpenAI, Anthropic or a compatible service. The key sits in the phone's secure storage, and nothing is sent until you ask a question.
+### Last time, today, next
 
-## Training with a partner
+Each exercise opens with last session’s sets, today’s target and the plates for one side of the bar. The next weight is offered only after at least two sets at your top weight, all hitting their reps with one or more in reserve. Finish a set and the rest timer starts.
 
-One phone shows a four-digit code, the other types it in. Each person then sees the other's exercise, weight and rest time, and can ask for a spot.
+</td>
+<td width="50%"><img src="docs/set.webp" width="100%" alt="Bench press: 225 lb becomes 230 lb, the set is finished and the rest timer runs"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-![One phone shows "Sam needs a spot", the other shows Alex's set and rest time](docs/partner.webp)
+### Weekly sets by muscle
+
+Done and planned sets for the week, against a target range. A body map shows what is behind.
+
+</td>
+<td width="50%"><img src="docs/muscles.webp" width="100%" alt="Front and back body map with weekly sets per muscle"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### A routine from your answers
+
+Pick a goal, days per week and equipment. Fixed rules draft the week, not an AI, and every line can be edited.
+
+</td>
+<td width="50%"><img src="docs/routine.webp" width="100%" alt="Weekly routine from Monday to Sunday"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Two phones, if you have a partner
+
+You use Rackpal on your own. If someone trains with you, the phones pair over Bluetooth: one shows a four-digit code, the other types it in. Each person sees the other’s exercise, weight and rest time, and can ask for a spot. See [`src/partner/`](src/partner/).
+
+</td>
+<td width="50%"><img src="docs/partner.webp" width="100%" alt="Two phones pair, then one shows “Sam needs a spot”"></td>
+</tr>
+</table>
+
+## Also in the app
+
+- Meals from a USDA food list stored in the app, body weight and progress photos.
+- English, Chinese, Korean, Japanese, Spanish, French, German and Portuguese, in kg or lb.
+- Export and import of everything as one file.
+- An optional AI coach that uses your own API key for Gemini, OpenAI, Anthropic or a compatible service. The key sits in the phone’s secure storage, and nothing is sent until you ask a question.
 
 ## The harder parts
 
@@ -54,7 +90,7 @@ npm ci
 npm run demo
 ```
 
-This opens two phones side by side at http://127.0.0.1:8056. They use the real partner code, with a browser channel in place of Bluetooth.
+This serves the project page and the browser demo at http://127.0.0.1:8056. The two-phone part uses the real partner code, with a browser channel in place of Bluetooth.
 
 To build the Android app you also need JDK 21 and the Android SDK. The APK goes to `android/app/build/outputs/apk/debug/`.
 
@@ -66,7 +102,7 @@ npm run apk
 
 `npm test` covers the calculations, the translations and the partner link, including lost connections and bad input.
 
-`npm run ui-check` opens every screen in headless Chrome, in 8 languages, two units and two widths. It fails on overflow, cut-off text, missing translations and page errors.
+`npm run ui-check` opens every screen in headless Chrome, in 8 languages, two units and two widths. It fails on overflow, cut-off text, missing translations, low contrast, small touch targets and page errors.
 
 ## Layout
 
@@ -77,6 +113,7 @@ src/services/  files, notifications, food search, AI providers
 src/ui/        screens
 src/i18n/      strings in 8 languages
 www/           page, styles, drawings, food data
+site/          project page in three languages
 tools/         demo, screen check, data build
 ```
 

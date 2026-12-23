@@ -7,11 +7,14 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "lint": "eslint src test tools && prettier --check src test tools",
+    "lint": "eslint src test tools site && prettier --check src test tools site/*.js site/*.mjs",
     "demo": "node tools/demo.mjs",
+    "site": "node tools/site.mjs",
+    "media": "node tools/media.mjs",
     "bundle": "esbuild src/ui/app.js --bundle --format=iife --outfile=www/app.js",
     "ui-check": "npm run bundle && node tools/ui-check.mjs",
-    "apk": "npm run bundle && cap sync android && cd android && ./gradlew assembleDebug -q"
+    "apk": "npm run bundle && cap sync android && cd android && ./gradlew assembleDebug -q",
+    "release": "tools/release.sh"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.1",

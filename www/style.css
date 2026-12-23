@@ -90,7 +90,7 @@ input[type="range"]{background:transparent;border:0}
 .stepper input{text-align:center;padding:12px 4px;font-weight:700}
 .sets{list-style:none;border-top:1px solid var(--line)}
 .sets li{display:grid;grid-template-columns:minmax(24px,max-content) minmax(0,1fr) minmax(0,max-content);align-items:center;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}
-.sets button{min-height:40px;font-size:14px;max-width:38vw}
+.sets button{min-height:44px;font-size:14px;max-width:38vw}
 .sets .done{color:var(--mu)}.sets .cur{font-weight:700}
 .sets em{font-style:normal;font-weight:600;color:var(--accent)}
 .rir{display:flex;flex-direction:column;gap:4px}
@@ -105,7 +105,7 @@ input[type="range"]{background:transparent;border:0}
 .calnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .calnav button{font-size:24px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.cal>*{min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent}
+.cal>*{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent}
 .cal .trained{background:var(--go);color:var(--on-go);font-weight:700}
 .cal .plan{border-color:var(--line)}
 .cal .is-today{border-color:var(--accent);border-width:2px}

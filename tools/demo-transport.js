@@ -1,6 +1,7 @@
 // Stands in for src/partner/ble.js in the demo: the same interface over a BroadcastChannel,
 // so two copies of the app on one page pair through the real protocol in link.js.
-export const available = true;
+// The single phone has nobody to pair with.
+export const available = new URLSearchParams(location.search).get('pair') !== null;
 
 export function createBle() {
   const id = Math.random().toString(36).slice(2);

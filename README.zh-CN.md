@@ -1,36 +1,72 @@
-# Rackpal
+<h1 align="center"><img src="site/icon.svg" width="56" height="56" alt="" valign="middle">&nbsp; Rackpal</h1>
 
-[English](README.md) | 简体中文 | [한국어](README.ko.md)
+<p align="center">
+  <a href="https://github.com/asmodeliy/rackpal/actions/workflows/ci.yml"><img src="https://github.com/asmodeliy/rackpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-3ddc84?logo=android&logoColor=white" alt="Android 8+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
+</p>
 
-一款安卓健身记录应用。它显示你上次的重量，在该加重时提醒你，并为组间休息计时。所有数据只保存在手机上，没有账号，也没有服务器。
+<p align="center"><a href="README.md">English</a> · 简体中文 · <a href="README.ko.md">한국어</a></p>
 
-它本来就是给一个人用的。如果有人和你一起练，两部手机也可以通过蓝牙配对。
+<h2 align="center">上次练了多重，一看就知道。</h2>
 
-[![Rackpal 演示](docs/demo.webp)](docs/demo.mp4)
+<p align="center">一款安卓健身记录应用。不需要账号，没有服务器，没有信号也能用。</p>
 
-点击预览可观看完整视频（31 秒，无声）。画面录自 `npm run demo`，训练数据是虚构的。
+<h3 align="center"><a href="https://asmodeliy.github.io/rackpal/zh/">在浏览器中试用</a> · <a href="https://github.com/asmodeliy/rackpal/releases/latest">下载 APK</a> · <a href="docs/demo.mp4">观看视频（31 秒）</a></h3>
 
-| 训练中 | 历史与每周训练量 | 每周计划 |
-| --- | --- | --- |
-| ![卧推第 2 组，共 4 组，230 磅 5 次，休息 2:57](docs/live.webp) | ![日历和各肌群每周组数](docs/history.webp) | ![周一到周日的计划](docs/routine.webp) |
+<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" width="880" alt="Rackpal 演示：记录一组、每周训练量、两部手机并排"></a></p>
 
 ## 功能
 
-- 显示上次训练的各组、今天的目标，以及杠铃每侧要装的杠铃片。
-- 只有当最大重量至少做了两组，每组都达到目标次数且至少留有一次余力时，才建议加重。
-- 完成一组后自动开始休息计时，结束时发出通知。
-- 按肌群统计每周已完成和已计划的组数，并与目标范围对比。
-- 根据目标、每周天数和现有器械起草一周计划。这是一套固定规则，不是 AI。
-- 用应用内置的 USDA 食物列表记录饮食，也能记录体重和进度照片。
-- 支持 8 种语言，可用磅或公斤。
+<table>
+<tr>
+<td width="50%" valign="top">
 
-还有一个可选的 AI 教练，需要你自己的 API 密钥（Gemini、OpenAI、Anthropic 或兼容服务）。密钥存放在手机的安全存储中，在你提问之前不会发送任何内容。
+### 上次、今天、下一步
 
-## 和搭档一起练
+每个动作先显示上次的各组、今天的目标，以及杠铃单侧要装的片。用最大重量至少完成两组、每组都做满次数并且还有余力，才会建议下一个重量。完成一组后自动开始休息计时。
 
-一部手机显示四位数字码，另一部输入即可配对。之后双方能看到对方的动作、重量和剩余休息时间，也可以请对方保护。
+</td>
+<td width="50%"><img src="docs/set.webp" width="100%" alt="卧推从 225 磅加到 230 磅，完成一组后开始休息计时"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-![一部手机显示 Sam 需要保护，另一部显示 Alex 的组和休息时间](docs/partner.webp)
+### 按肌群统计每周组数
+
+对照目标范围，显示本周已完成和计划中的组数。人体图标出还不够的肌群。
+
+</td>
+<td width="50%"><img src="docs/muscles.webp" width="100%" alt="正面和背面人体图，以及每个肌群的每周组数"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 按你的条件排计划
+
+选择目标、每周天数和器械，应用按固定规则（不是 AI）排出一周计划，每一项都能改。
+
+</td>
+<td width="50%"><img src="docs/routine.webp" width="100%" alt="周一到周日的训练计划"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 有搭档时，两部手机可以配对
+
+一个人就能正常使用。如果有人和你一起练，两部手机可以用蓝牙配对：一部显示四位配对码，另一部输入。双方能看到对方的动作、重量和休息时间，也可以请求保护。代码在 [`src/partner/`](src/partner/)。
+
+</td>
+<td width="50%"><img src="docs/partner.webp" width="100%" alt="两部手机配对，其中一部显示 Sam 需要保护"></td>
+</tr>
+</table>
+
+## 其他功能
+
+- 用内置的 USDA 食物数据记录饮食，还可以记录体重和进度照片。
+- 支持中文、英文、韩文、日文、西班牙文、法文、德文和葡萄牙文，可用公斤或磅。
+- 全部数据可以导出为一个文件，也可以再导入。
+- 可选的 AI 教练，使用你自己的 Gemini、OpenAI、Anthropic 或兼容服务的 API 密钥。密钥保存在手机的安全存储中，只有在你提问时才会发送数据。
 
 ## 难点
 
@@ -54,7 +90,7 @@ npm ci
 npm run demo
 ```
 
-在 http://127.0.0.1:8056 会并排打开两部手机。搭档功能用的是真实代码，只是把蓝牙换成了浏览器通道。
+在 http://127.0.0.1:8056 打开项目页面和浏览器演示。双手机部分用的是真实的搭档代码，只是把蓝牙换成了浏览器通道。
 
 构建安卓应用还需要 JDK 21 和 Android SDK。APK 生成在 `android/app/build/outputs/apk/debug/`。
 
@@ -66,7 +102,7 @@ npm run apk
 
 `npm test` 覆盖计算、翻译和搭档连接，包括断线和错误输入。
 
-`npm run ui-check` 用无头 Chrome 打开每个界面，覆盖 8 种语言、两种单位和两种宽度。出现溢出、文字截断、缺少翻译或页面错误时即失败。
+`npm run ui-check` 用无头 Chrome 打开每个界面，覆盖 8 种语言、两种单位和两种宽度。出现溢出、文字截断、缺少翻译、对比度过低、触摸区域过小或页面错误时即失败。
 
 ## 目录
 
@@ -77,6 +113,7 @@ src/services/  文件、通知、食物搜索、AI 服务
 src/ui/        界面
 src/i18n/      8 种语言的文案
 www/           页面、样式、插图、食物数据
+site/          三种语言的项目页面
 tools/         演示、界面检查、数据生成
 ```
 

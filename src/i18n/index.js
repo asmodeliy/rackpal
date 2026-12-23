@@ -1,4 +1,5 @@
 import { S } from './strings.js';
+import { HOWTO } from '../data/howto.js';
 
 export const LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de', 'pt'];
 export const LANG_NAMES = {
@@ -43,6 +44,7 @@ export function t(key, vars) {
   }
   return fill(s, vars);
 }
+export const howTo = (id) => HOWTO[lang].get(id);
 export const exName = (e) => e.names[LANGS.indexOf(lang)];
 export const num = (n, digits = 2) =>
   n == null

@@ -100,7 +100,7 @@ for (const lang of LANGS.filter((l) => !only || only.includes(l)))
         )
           await page.screenshot({
             path: path.join(SHOTS, `${name}-${lang}.png`),
-            fullPage: !/call|picker|confirm|manual/.test(name),
+            fullPage: !/call|picker|confirm|manual|howto/.test(name),
           });
       }
     }

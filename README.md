@@ -32,6 +32,16 @@ Each exercise opens with last session’s sets, today’s target and the plates 
 <tr>
 <td width="50%" valign="top">
 
+### Notes for beginners
+
+All 58 exercises have drawings and notes on how to set up, how to move, what to watch for and how heavy to start. A one-page guide explains sets, reps, warm-up and rest.
+
+</td>
+<td width="50%"><img src="docs/howto.webp" width="100%" alt="How to do a bench press: drawings and setup notes"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
 ### Weekly sets by muscle
 
 Done and planned sets for the week, against a target range. A body map shows what is behind.

@@ -1,4 +1,4 @@
-import { t, weekdayName, date } from '../../i18n/index.js';
+import { t, howTo, weekdayName, date } from '../../i18n/index.js';
 import { isoDate, weekday, missedDay } from '../../core/calc.js';
 import { S } from '../../i18n/strings.js';
 import { h } from '../dom.js';
@@ -8,7 +8,7 @@ import { available } from '../../partner/ble.js';
 
 export const dayTitle = (title, dow) => (S[title] ? t(title) : title || weekdayName(dow));
 const itemList = (items) =>
-  h`<ul class="list">${items.map((it) => h`<li><span>${nameOf(it.ex)}</span><span class="mu">${t('sets_n', { n: it.sets.length })}</span></li>`)}</ul>`;
+  h`<ul class="list">${items.map((it) => h`<li>${howTo(it.ex) ? h`<button class="row" data-act="howTo" data-id="${it.ex}">${nameOf(it.ex)}</button>` : h`<span>${nameOf(it.ex)}</span>`}<span class="mu">${t('sets_n', { n: it.sets.length })}</span></li>`)}</ul>`;
 const routineDays = () => [1, 2, 3, 4, 5, 6, 0].filter((d) => ctx.db.routine[d]?.items.length);
 
 function missed(d) {
@@ -27,6 +27,7 @@ function today() {
     ${late ? missed(late) : ''}
     <h2 class="big">${draft ? dayTitle(draft.title, dow) : has ? dayTitle(day.title, dow) : t('no_routine')}</h2>
     ${draft ? itemList(draft.exercises) : has ? itemList(day.items) : ''}
+    ${ctx.db.sessions.length || draft ? '' : h`<ul class="list"><li><a class="row" href="#guide">${t('guide')}</a></li></ul>`}
     <div class="acts push">
       ${routineDays().filter((d) => d !== dow).length && !draft ? h`<button class="quiet" data-act="otherDay">${t('other_day')}</button>` : ''}
       ${!has && !draft ? h`<a class="btn" href="#routine">${t('make_routine')}</a>` : ''}

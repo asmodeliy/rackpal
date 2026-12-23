@@ -140,6 +140,7 @@ export const SCREENS = [
     },
   ],
   ['picker', '#live', () => document.querySelector('[data-act="addExercise"]').click()],
+  ['live-howto', '#live', () => document.querySelector('[data-act="howTo"]').click()],
   ['history', '#history'],
   ['session', '#session/s3'],
   ['food', '#food'],
@@ -161,6 +162,7 @@ export const SCREENS = [
   ['equipment', '#equipment'],
   ['ai', '#ai'],
   ['privacy', '#privacy'],
+  ['guide', '#guide'],
   ['confirm', '#live', () => document.querySelector('[data-act="discard"]').click()],
 ];
 

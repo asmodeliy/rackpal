@@ -1,4 +1,4 @@
-import { t, num, date } from '../../i18n/index.js';
+import { t, howTo, num, date } from '../../i18n/index.js';
 import { isDone, isWork, lastOf, suggestNext, weekday } from '../../core/calc.js';
 import { toDisp, fromDisp, parseNum, plates, stepFor } from '../../core/units.js';
 import { EXERCISES, GROUPS } from '../../data/exercises.js';
@@ -27,6 +27,7 @@ import {
   exerciseFrom,
   emptySet,
 } from '../session.js';
+import { artBox, firstWeight, showHowTo } from '../howto.js';
 import { vibrate } from '../../services/native.js';
 import { dayTitle } from './today.js';
 
@@ -125,7 +126,9 @@ function live() {
       ${pl ? h`<p class="mu">${pl.list.length ? t('per_side', { list: pl.list.map((p) => num(p)).join(' + ') }) : t('bar_only')} ${pl.off ? t('approx') : ''}</p>` : ''}
       ${x.backoff ? h`<p class="mu">${t('backoff')}</p>` : ''}
       ${sugg && x.kg === sugg.from ? h`<button class="spot" data-act="useWeight" data-kg="${sugg.kg}">${t('try_weight', { value: weight(sugg.kg) })}</button>` : ''}
-      ${meta?.art ? h`<div class="art" data-art="${meta.art}"></div>` : ''}
+      ${artBox(meta)}
+      ${howTo(e.ex) ? h`<div class="acts"><button data-act="howTo" data-id="${e.ex}">${t('how_to')}</button></div>` : ''}
+      ${howTo(e.ex) && x.kg == null && !lastText(e) ? h`<p class="tip">${firstWeight(meta)}</p>` : ''}
       <div class="steppers">${stepper('kg', `${t('weight')} (${unit()})`, x.kg == null ? '' : num(disp))}${stepper('reps', t('reps'), String(x.reps ?? (j >= 0 ? repsFor(e, show) : '')))}</div>
       ${paired && meta?.spot && isWork(x) && show === lastWorkIdx ? h`<div class="assist">${stepper('assist', t('forced_reps'), String(x.assist || 0))}</div>` : ''}
       <ul class="sets">${e.sets.map(
@@ -134,7 +137,7 @@ function live() {
         <span>${setText(s)}${s.assist ? h` <em>+${s.assist} ${t('forced_reps')}</em>` : ''}${s.pr ? h` <em>${t('new_record')}</em>` : ''}</span>
         <button class="quiet" data-act="toggleSet" data-j="${i}" aria-pressed="${isDone(s)}">${isDone(s) ? t('done') : t('finish_set')}</button></li>`,
       )}</ul>
-      ${lastDone != null ? h`<div class="rir"><span>${t('rir')}</span><div>${[0, 1, 2, 3, 4].map((n) => h`<button data-act="rir" data-j="${lastDone}" data-n="${n}" aria-pressed="${e.sets[lastDone].rir === n}">${n}</button>`)}</div></div>` : ''}
+      ${lastDone != null ? h`<div class="rir"><span>${t('rir')}</span><span class="mu small">${t('rir_help')}</span><div>${[0, 1, 2, 3, 4].map((n) => h`<button data-act="rir" data-j="${lastDone}" data-n="${n}" aria-pressed="${e.sets[lastDone].rir === n}">${n}</button>`)}</div></div>` : ''}
       <div class="acts two"><button data-act="addSet">${t('add_set')}</button><button data-act="removeSet">${t('remove_set')}</button></div>
     </section>
     ${foot}${dock(d, e, j)}`;
@@ -156,7 +159,7 @@ export function pickExercise(onPick) {
       ${groups.map((g) => {
         const rows = hit.filter((x) => (x.group || '') === g);
         return rows.length
-          ? h`${g ? h`<h3>${groupLabel(g)}</h3>` : ''}<ul class="list">${rows.map((x) => h`<li><button class="row" data-sh="pick" data-id="${x.id}">${nameOf(x.id)}</button></li>`)}</ul>`
+          ? h`${g ? h`<h3>${groupLabel(g)}</h3>` : ''}<ul class="list">${rows.map((x) => h`<li><button class="row" data-sh="pick" data-id="${x.id}">${nameOf(x.id)}</button>${howTo(x.id) ? h`<button class="quiet side" data-sh="how" data-id="${x.id}">${t('how_to')}</button>` : ''}</li>`)}</ul>`
           : '';
       })}`;
   };
@@ -165,6 +168,7 @@ export function pickExercise(onPick) {
     h`<input id="q" type="search" aria-label="${t('search')}" placeholder="${t('search')}" autocomplete="off"><div id="hits">${list('')}</div>`,
     (act, el, close, o) => {
       let id = el.dataset.id;
+      if (act === 'how') return showHowTo(id);
       if (act === 'custom') {
         id = `c_${uid()}`;
         ctx.db.custom.push({
@@ -183,28 +187,6 @@ export function pickExercise(onPick) {
   s.el.querySelector('#q').addEventListener('input', (ev) => {
     s.el.querySelector('#hits').innerHTML = String(list(ev.target.value));
   });
-}
-
-const art = {};
-export async function hydrateArt() {
-  for (const el of document.querySelectorAll('[data-art]')) {
-    const slug = el.dataset.art;
-    art[slug] ||= fetch(`art/${slug}.txt`)
-      .then((r) => (r.ok ? r.text() : ''))
-      .then((s) =>
-        s
-          .split('\n')
-          .map((l) => l.trim())
-          .filter(Boolean),
-      )
-      .catch(() => []);
-    const frames = await art[slug];
-    // One SVG path per line. Of three frames, show the start and end positions and skip the middle one.
-    const shown = frames.length === 3 ? [frames[0], frames[2]] : frames;
-    el.innerHTML = String(
-      h`${shown.map((d) => h`<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${d}"/></svg>`)}`,
-    );
-  }
 }
 
 function apply(field, value) {
@@ -249,6 +231,9 @@ export const actions = {
       );
     else if (f === 'reps') apply('reps', Math.max(0, (x.reps ?? x.target ?? 10) + dir));
     else apply('assist', (x.assist || 0) + dir);
+  },
+  howTo(el) {
+    showHowTo(el.dataset.id);
   },
   goEx(el) {
     ctx.db.draft.cur = Number(el.dataset.i);

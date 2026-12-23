@@ -52,6 +52,12 @@ await Promise.all(
     await shoot(solo, `history-${lang}`);
     await go(solo, 'routine');
     await shoot(solo, `routine-${lang}`);
+    await go(solo, 'today');
+    await click(solo, 'howTo');
+    await wait(400);
+    await shoot(solo, `howto-${lang}`);
+    await solo.reload();
+    await solo.waitForSelector('#view > *');
     await oneSet(solo);
     await shoot(solo, `live-${unitOf(lang)}-${lang}`);
 
@@ -68,6 +74,11 @@ await Promise.all(
     await oneSet(alex);
     await oneSet(sam);
     await wait(2500); // the “connected” message goes away
+    for (const page of [alex, sam]) {
+      await page.bringToFront(); // a hidden tab does not finish fading the message out
+      await wait(600);
+    }
+    await alex.bringToFront();
     await shoot(alex, `pair-alex-${lang}`);
     await shoot(sam, `pair-sam-${lang}`);
     await context.close();

@@ -78,9 +78,15 @@ input[type="range"]{background:transparent;border:0}
 .load{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
 .load b{font-size:min(80px,21vw);line-height:1}
 .load span{font-size:24px;color:var(--mu)}
-.art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:140px;color:var(--mu)}
+.art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:180px;color:var(--mu)}
 .art:empty{display:none}
-.art svg{width:100%;height:132px;fill:var(--tx)}
+.art svg{width:100%;height:172px;fill:var(--tx)}
+.art path{fill-rule:evenodd}
+.how{display:flex;flex-direction:column;gap:12px}
+.how h3{margin-bottom:4px}
+.tip{border-inline-start:3px solid var(--accent);padding-inline-start:12px}
+.list .row{overflow-wrap:anywhere}
+.list .side{flex:none;font-size:14px;color:var(--mu)}
 .steppers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 .stepper{display:flex;flex-direction:column;gap:4px;min-width:0}
 .stepper>span{color:var(--mu);font-size:14px}

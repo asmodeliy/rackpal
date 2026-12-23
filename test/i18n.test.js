@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { S } from '../src/i18n/strings.js';
+import { EXERCISES } from '../src/data/exercises.js';
+import { HOWTO } from '../src/data/howto.js';
 import { LANGS, detect, setLang, t, num, weekdayName } from '../src/i18n/index.js';
 
 const holes = (s) => [...new Set(s.match(/\{\w+\}/g) || [])].sort().join();
@@ -53,4 +55,14 @@ test('language detection, plurals and local number formats', () => {
   assert.equal(weekdayName(0), 'Sonntag');
   setLang('ko', []);
   assert.equal(t('sets_n', { n: 1 }), '1세트');
+});
+
+test('every exercise has an illustration and instructions in all eight languages', () => {
+  for (const lang of LANGS)
+    assert.deepEqual([...HOWTO[lang].keys()].sort(), EXERCISES.map((e) => e.id).sort(), lang);
+  for (const lang of LANGS)
+    for (const [id, how] of HOWTO[lang])
+      for (const part of ['setup', 'move', 'watch']) assert.ok(how[part]?.trim(), `${lang} ${id} ${part}`);
+  for (const e of EXERCISES)
+    assert.ok(readFileSync(new URL(`../www/art/${e.art}.txt`, import.meta.url), 'utf8').trim(), e.id);
 });

@@ -42,8 +42,13 @@ const TEXT = {
     pairSmall: 'The two-phone demo needs a wider screen.',
     alex: 'Alex’s phone',
     sam: 'Sam’s phone',
-    featuresTitle: 'What a week looks like',
+    featuresTitle: 'What else it does',
     features: [
+      [
+        'howto',
+        'New to lifting?',
+        'All 58 exercises have drawings and notes on how to set up, how to move, what to watch for and how heavy to start. A one-page guide explains sets, reps and rest.',
+      ],
       [
         'history',
         'Weekly sets, by muscle',
@@ -56,6 +61,7 @@ const TEXT = {
       ],
     ],
     shots: {
+      howto: 'How to do a bench press: drawings and setup notes',
       history: 'Calendar and body map of weekly sets',
       routine: 'Weekly routine from Monday to Sunday',
     },
@@ -108,12 +114,21 @@ const TEXT = {
     pairSmall: '双手机演示需要更宽的屏幕。',
     alex: 'Alex 的手机',
     sam: 'Sam 的手机',
-    featuresTitle: '一周练得怎么样',
+    featuresTitle: '其他功能',
     features: [
+      [
+        'howto',
+        '刚开始健身也能用',
+        '58 个动作都配有插图，并说明怎么准备、怎么做、要注意什么、第一次用多重。还有一页入门说明，讲清组数、次数和休息。',
+      ],
       ['history', '按肌群统计每周组数', '人体图显示本周哪些肌群练够了，哪些还不够。'],
       ['routine', '按你的条件排计划', '选择目标、每周天数和器械，应用按固定规则排出一周计划，每一项都能改。'],
     ],
-    shots: { history: '日历和每周组数人体图', routine: '周一到周日的训练计划' },
+    shots: {
+      howto: '卧推的动作说明：插图和准备姿势',
+      history: '日历和每周组数人体图',
+      routine: '周一到周日的训练计划',
+    },
     upTitle: '不会轻易叫你加重',
     upText: '用最大重量至少完成两组、每组都做满次数并且还有余力，才会建议下一个重量。只有一组好不算。',
     dataTitle: '记录只留在你的手机里',
@@ -160,8 +175,13 @@ const TEXT = {
     pairSmall: '두 폰 데모는 더 넓은 화면에서 볼 수 있습니다.',
     alex: 'Alex의 폰',
     sam: 'Sam의 폰',
-    featuresTitle: '일주일을 이렇게 봅니다',
+    featuresTitle: '이런 기능도 있습니다',
     features: [
+      [
+        'howto',
+        '운동이 처음이어도 됩니다',
+        '58개 운동마다 그림이 있고, 준비, 동작, 주의할 점, 처음 들 무게를 적어 두었습니다. 세트와 횟수, 휴식이 무엇인지 알려 주는 안내 페이지도 있습니다.',
+      ],
       ['history', '근육별 주간 세트 수', '이번 주에 충분히 한 근육과 모자란 근육을 몸 그림에 표시합니다.'],
       [
         'routine',
@@ -169,7 +189,11 @@ const TEXT = {
         '목표, 주당 일수, 장비를 고르면 정해진 규칙으로 일주일을 짭니다. 전부 고칠 수 있습니다.',
       ],
     ],
-    shots: { history: '달력과 주간 세트 몸 그림', routine: '월요일부터 일요일까지의 루틴' },
+    shots: {
+      howto: '벤치프레스 하는 법: 그림과 준비 자세',
+      history: '달력과 주간 세트 몸 그림',
+      routine: '월요일부터 일요일까지의 루틴',
+    },
     upTitle: '증량은 천천히 권합니다',
     upText:
       '최고 무게로 두 세트 이상, 모두 목표 횟수를 채우고 한 번 이상 더 할 수 있었을 때만 다음 무게를 보여 줍니다. 한 세트 잘된 걸로는 권하지 않습니다.',

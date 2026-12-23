@@ -51,8 +51,13 @@ function more() {
       ]),
     )}
     <div class="acts"><button data-act="backup">${t('backup')}</button><label class="btn">${t('restore')}<input type="file" accept="application/json,.json" data-change="restore" hidden></label></div>
-    <ul class="list">${link('privacy', t('privacy'))}</ul>
+    <ul class="list">${link('guide', t('guide'))}${link('privacy', t('privacy'))}</ul>
     <p class="mu small">${t('credits')}</p>`;
+}
+function guide() {
+  const part = (title, text) => h`<section><h3>${title}</h3><p>${text}</p></section>`;
+  return h`${head(t('guide'))}<div class="how">${part(t('guide_words'), t('guide_words_text'))}${part(t('guide_weight'), t('guide_weight_text'))}${part(t('warmup'), t('guide_warmup_text'))}${part(t('guide_rest'), t('guide_rest_text'))}${part(t('guide_add'), t('guide_add_text'))}${part(t('guide_often'), t('guide_often_text'))}${part(t('guide_pain'), t('guide_pain_text'))}</div>
+    <div class="acts"><a class="btn go" href="#direction">${t('draft_routine')}</a></div>`;
 }
 function privacy() {
   return h`${head(t('privacy'))}<p>${t('privacy_local')}</p><p>${t('privacy_bt')}</p><p>${t('privacy_ai')}</p>`;
@@ -138,7 +143,7 @@ const done = () => {
   ctx.render();
 };
 
-export const routes = { more, privacy, routine, day, direction, equipment };
+export const routes = { more, guide, privacy, routine, day, direction, equipment };
 export const changes = {
   unit(el) {
     ctx.db.settings.unit = el.value;

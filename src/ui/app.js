@@ -6,6 +6,7 @@ import { createBle } from '../partner/ble.js';
 import { h, raw, $ } from './dom.js';
 import { ctx, save, nameOf, weight, toast } from './ctx.js';
 import { snapshot } from './session.js';
+import { hydrateArt } from './howto.js';
 import * as today from './screens/today.js';
 import * as live from './screens/live.js';
 import * as history from './screens/history.js';
@@ -45,7 +46,7 @@ function render() {
   shown = location.hash;
   window.scrollTo(0, same ? y : 0);
   if (route === 'live') {
-    live.hydrateArt();
+    hydrateArt();
     keepAwake();
     view.querySelector('.exnav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }

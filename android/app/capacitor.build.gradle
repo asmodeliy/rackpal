@@ -14,7 +14,6 @@ dependencies {
     implementation project(':capacitor-share')
     implementation project(':capawesome-team-capacitor-android-foreground-service')
     implementation project(':capgo-capacitor-bluetooth-low-energy')
-    implementation project(':capgo-native-purchases')
     implementation project(':capacitor-secure-storage-plugin')
 
 }

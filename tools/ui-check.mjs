@@ -147,6 +147,7 @@ check((await db()).draft.exercises[0].sets[0].target === 8, 'full-width digit is
 await click('[data-act="startSet"]');
 await click('[data-act="finishCur"]');
 check(!!(await db()).draft.exercises[0].sets[0].doneAt, 'start then finish set marks it done');
+check((await db()).draft.exercises[0].sets[1].kg === 62.5, 'the next set starts with the same weight');
 await click('[data-act="finishWorkout"]');
 await page.waitForFunction(() => location.hash.startsWith('#session/'));
 check((await db()).sessions.length === 1 && !(await db()).draft, 'finishing saves one session');

@@ -21,8 +21,5 @@ project(':capawesome-team-capacitor-android-foreground-service').projectDir = ne
 include ':capgo-capacitor-bluetooth-low-energy'
 project(':capgo-capacitor-bluetooth-low-energy').projectDir = new File('../node_modules/@capgo/capacitor-bluetooth-low-energy/android')
 
-include ':capgo-native-purchases'
-project(':capgo-native-purchases').projectDir = new File('../node_modules/@capgo/native-purchases/android')
-
 include ':capacitor-secure-storage-plugin'
 project(':capacitor-secure-storage-plugin').projectDir = new File('../node_modules/capacitor-secure-storage-plugin/android')

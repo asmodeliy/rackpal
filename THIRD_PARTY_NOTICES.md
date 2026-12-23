@@ -31,8 +31,7 @@ Installed by `npm ci`, not stored here. An APK built from this repository contai
 | `@capawesome-team/capacitor-android-foreground-service` | MIT |
 | `capacitor-secure-storage-plugin` | MIT |
 | `@capgo/capacitor-bluetooth-low-energy` | MPL-2.0 |
-| `@capgo/native-purchases` | MPL-2.0 |
 | `@capacitor/synapse` | ISC |
 | `tslib` | 0BSD |
 
-The two MPL-2.0 packages are used unmodified. Anyone distributing an APK has to say where their source is: [bluetooth-low-energy](https://github.com/Cap-go/capacitor-bluetooth-low-energy), [native-purchases](https://github.com/Cap-go/capacitor-native-purchases).
+The MPL-2.0 package is used unmodified. Anyone distributing an APK has to say where its source is: [bluetooth-low-energy](https://github.com/Cap-go/capacitor-bluetooth-low-energy).

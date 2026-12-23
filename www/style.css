@@ -49,7 +49,6 @@ button:disabled{background:var(--panel);color:var(--mu);border-style:dashed;curs
 .acts{display:grid;gap:12px}
 .acts.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
 .dock .acts.two{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.acts.tips{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 .push{margin-top:auto}
 .list{list-style:none;border-top:1px solid var(--line)}
 .list li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:4px 0;border-bottom:1px solid var(--line)}

@@ -5,14 +5,12 @@ import { isoDate } from '../../core/calc.js';
 import { parseNum } from '../../core/units.js';
 import { parseBackup } from '../../core/store.js';
 import { exportText } from '../../services/native.js';
-import { tipProducts, buyTip } from '../../services/tips.js';
 import { h, raw } from '../dom.js';
 import { ctx, save, unit, nameOf, groupLabel, toast, confirmSheet } from '../ctx.js';
 import { dayTitle } from './today.js';
 import { pickExercise } from './live.js';
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
-let tips = null;
 const head = (title, back = 'more') =>
   h`<header class="top"><h1>${title}</h1><a class="btn quiet" href="#${back}">${t('back')}</a></header>`;
 const select = (change, value, options) =>
@@ -23,13 +21,6 @@ const chips = (act, all, chosen, label) =>
 
 function more() {
   const s = ctx.db.settings;
-  if (tips == null) {
-    tips = [];
-    tipProducts().then((p) => {
-      tips = p;
-      if (p.length && location.hash === '#more') ctx.render();
-    });
-  }
   const days = WEEK.filter((d) => ctx.db.routine[d]?.items.length).length;
   const link = (href, label, value = '') =>
     h`<li><a class="row" href="#${href}"><span>${label}</span><span class="mu">${value}</span></a></li>`;
@@ -61,7 +52,6 @@ function more() {
     )}
     <div class="acts"><button data-act="backup">${t('backup')}</button><label class="btn">${t('restore')}<input type="file" accept="application/json,.json" data-change="restore" hidden></label></div>
     <ul class="list">${link('privacy', t('privacy'))}</ul>
-    <h2>${t('tip')}</h2>${tips.length ? h`<div class="acts tips">${tips.map((p) => h`<button data-act="tip" data-id="${p.id}">${p.price}</button>`)}</div>` : h`<p class="mu">${t('tip_unavailable')}</p>`}
     <p class="mu small">${t('credits')}</p>`;
 }
 function privacy() {
@@ -229,14 +219,6 @@ export const changes = {
 export const actions = {
   backup() {
     exportText(`rackpal-${isoDate()}.json`, JSON.stringify(ctx.db));
-  },
-  async tip(el) {
-    try {
-      await buyTip(el.dataset.id);
-      toast(t('thanks'));
-    } catch {
-      /* cancelled */
-    }
   },
   dayAdd(el) {
     const d = el.dataset.d;

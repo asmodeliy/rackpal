@@ -100,6 +100,9 @@ export function finishSet(j) {
     d.restTarget = x.rest ?? ctx.db.settings.restSec;
   }
   x.doneAt = now;
+  // Carry the weight on, so the next set shows it before the lift.
+  const next = e.sets.slice(j + 1).find((y) => !isDone(y));
+  if (next && next.kg == null) next.kg = x.kg;
   d.setStartedAt = null;
   d.help = false;
   save();

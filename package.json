@@ -1,0 +1,36 @@
+{
+  "name": "rackpal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline gym log for training alone or with a partner over Bluetooth",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "eslint src test tools && prettier --check src test tools",
+    "demo": "node tools/demo.mjs",
+    "bundle": "esbuild src/ui/app.js --bundle --format=iife --outfile=www/app.js",
+    "ui-check": "npm run bundle && node tools/ui-check.mjs",
+    "apk": "npm run bundle && cap sync android && cd android && ./gradlew assembleDebug -q"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@capawesome-team/capacitor-android-foreground-service": "^8.1.0",
+    "@capgo/capacitor-bluetooth-low-energy": "^9.0.0",
+    "@capgo/native-purchases": "^9.0.0",
+    "capacitor-secure-storage-plugin": "^0.15.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "puppeteer-core": "^26.1.0"
+  }
+}

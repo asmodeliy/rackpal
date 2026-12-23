@@ -1,0 +1,7 @@
+android
+ios
+node_modules
+package-lock.json
+src/data/exercises.js
+src/i18n/strings.js
+www
